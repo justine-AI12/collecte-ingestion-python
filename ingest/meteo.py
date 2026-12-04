@@ -14,13 +14,14 @@ PARAMS = {
     "current": "temperature_2m,wind_speed_10m"
 }
 
+load_dotenv()
+
 # Configuration de la connexion Oracle
 DB = dict(
-    user="staging",
-    password="staging",
-    dsn="localhost:1521/FREEPDB1"
+    user=os.environ["DB_USER"],
+    password=os.environ["DB_PASSWORD"],
+    dsn=os.environ["DB_DSN"]
 )
-
 
 def fetch():
     """Appelle l'API et renvoie la réponse brute."""
